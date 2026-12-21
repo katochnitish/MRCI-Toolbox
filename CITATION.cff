@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite the original publication."
+title: "Magnetic Resonance Conductivity Imaging (MRCI) Toolbox"
+type: software
+version: 1.0.0
+
+authors:
+  - family-names: Sajib
+    given-names: Saurav Z. K.
+  - family-names: Katoch
+    given-names: Nitish
+  - family-names: Kim
+    given-names: Hyung Joong
+  - family-names: Kwon
+    given-names: Oh In
+  - family-names: Woo
+    given-names: Eung Je
+
+preferred-citation:
+  type: article
+  title: "Software Toolbox for Low-Frequency Conductivity and Current Density Imaging Using MRI"
+  authors:
+    - family-names: Sajib
+      given-names: Saurav Z. K.
+    - family-names: Katoch
+      given-names: Nitish
+    - family-names: Kim
+      given-names: Hyung Joong
+    - family-names: Kwon
+      given-names: Oh In
+    - family-names: Woo
+      given-names: Eung Je
+  journal: "IEEE Transactions on Biomedical Engineering"
+  volume: 64
+  issue: 11
+  start: 2505
+  end: 2514
+  year: 2017
+  month: 11
+  doi: "10.1109/TBME.2017.2732502"
+
+keywords:
+  - MRI
+  - Electrical conductivity
+  - Current density imaging
+  - MREIT
+  - MRCDI
+  - DT-MREIT
+  - Conductivity tensor imaging
+  - Electrical properties tomography
+  - Biomedical engineering
+  - MATLAB

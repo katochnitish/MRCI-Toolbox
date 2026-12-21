@@ -1,0 +1,19 @@
+
+# Windows system files
+[Dd]esktop.ini
+Thumbs.db
+
+# MATLAB temporary files
+*.asv
+*.m~
+*.autosave
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+
+# Experimental data pending redistribution approval
+/datasets/
