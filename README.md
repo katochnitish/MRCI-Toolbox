@@ -57,9 +57,7 @@ S. Z. K. Sajib, N. Katoch, H. J. Kim, O. I. Kwon, and E. J. Woo, "Software Toolb
 
 ## Related Resources
 
-- [Original MRCI Toolbox](https://iirc.khu.ac.kr/toolbox.html)
-- [CoReHa Software](https://iirc.khu.ac.kr/CoReHa.html)
-- [Original Publication](https://ieeexplore.ieee.org/document/7994618)
+- [Publication](https://ieeexplore.ieee.org/document/7994618)
 
 ## License
 
