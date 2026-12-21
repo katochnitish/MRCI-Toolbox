@@ -8,7 +8,7 @@
 
 The Magnetic Resonance Conductivity Imaging (MRCI) Toolbox is a scientific software package for reconstructing electrical conductivity and current density distributions using MRI data.
 
-Originally developed at the Impedance Imaging Research Center (IIRC), Kyung Hee University, South Korea, the toolbox provides 11 reconstruction algorithms for isotropic and anisotropic conductivity imaging and projected current density imaging.
+Originally developed at the Impedance Imaging Research Center (IIRC), Kyung Hee University, South Korea, the toolbox provides reconstruction algorithms for isotropic and anisotropic conductivity imaging and projected current density imaging.
 
 ## Supported Imaging Techniques
 
