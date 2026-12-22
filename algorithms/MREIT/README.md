@@ -33,10 +33,16 @@ Use an explicit mask, consistent physical units, co-registered arrays, and the s
 
 In the conducting domain $\Omega$, the electric potential for injection $e$ satisfies
 
-$$
-\nabla\cdot(\sigma\nabla u_e)=0,\qquad
-\mathbf J_e=-\sigma\nabla u_e.
-$$
+
+```math
+\frac{\partial\sigma}{\partial x}
+\frac{\partial u_e}{\partial y}
+-
+\frac{\partial\sigma}{\partial y}
+\frac{\partial u_e}{\partial x}
+=
+\frac{1}{\mu_0}\nabla^2 B_{z,e}
+```
 
 For the measured magnetic flux density component,
 
