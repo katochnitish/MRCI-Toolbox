@@ -33,40 +33,34 @@ Use an explicit mask, consistent physical units, co-registered arrays, and the s
 
 In the conducting domain $\Omega$, the electric potential for injection $e$ satisfies
 
-
 ```math
-\frac{\partial\sigma}{\partial x}
-\frac{\partial u_e}{\partial y}
--
-\frac{\partial\sigma}{\partial y}
-\frac{\partial u_e}{\partial x}
-=
-\frac{1}{\mu_0}\nabla^2 B_{z,e}
+\nabla\cdot(\sigma\nabla u_e)=0,\qquad
+\mathbf J_e=-\sigma\nabla u_e.
 ```
 
 For the measured magnetic flux density component,
 
-$$
+```math
 \frac{\partial\sigma}{\partial x}\frac{\partial u_e}{\partial y}
 -
 \frac{\partial\sigma}{\partial y}\frac{\partial u_e}{\partial x}
 =\frac{1}{\mu_0}\nabla^2B_{z,e},
-$$
+```
 
 where $\mu_0=4\pi\times10^{-7}\ \mathrm{H/m}$ is the permeability of free space.
 
 At iteration $k$, assemble the matrix $U^k$ with row $[\partial_y u_e^k,-\partial_x u_e^k]$ and vector $b$ with entry $\nabla^2 B_{z,e}/\mu_0$. The conductivity gradient $s^{k+1}=(\partial_x\sigma^{k+1},\partial_y\sigma^{k+1})^T$ is obtained using regularized least squares:
 
-$$
+```math
 s^{k+1}=((U^k)^TU^k+\alpha I_2)^{-1}(U^k)^Tb.
-$$
+```
 
 Integrate this gradient by solving a two-dimensional Poisson problem in the reconstruction slice $\Omega_t$:
 
-$$
+```math
 \nabla_{xy}^2\sigma^{k+1}=\nabla_{xy}\cdot s^{k+1},
 \qquad \sigma^{k+1}|_{\partial\Omega_t}=\sigma_0.
-$$
+```
 
 The reference formulation [1,2] uses the full Laplacian of $B_z$. The legacy code uses only in-plane derivatives, omitting $\partial_{zz}B_z$. Its determinant-based regularization also differs from Eq. (14) of [1] for small determinants. Both choices require verification before changing the implementation.
 
@@ -76,24 +70,24 @@ The forward potential is obtained with the electrode current boundary conditions
 
 Using Ohm's law, the conductivity gradient can be recovered from the current density:
 
-$$
+```math
 \nabla\log\sigma\times\mathbf J_e=\nabla\times\mathbf J_e.
-$$
+```
 
 The in-plane system is
 
-$$
+```math
 J_{y,e}\,\partial_x\log\sigma-J_{x,e}\,\partial_y\log\sigma
 =\partial_xJ_{y,e}-\partial_yJ_{x,e}.
-$$
+```
 
 Use the same regularized least-squares approach with matrix rows $[J_{y,e},-J_{x,e}]$ and curl data as the right-hand side. If the reconstructed logarithmic gradient is $\ell$, solve
 
-$$
+```math
 \nabla_{xy}^2 q=\nabla_{xy}\cdot\ell,
 \qquad q|_{\partial\Omega_t}=\log(\sigma_0/\sigma_{\rm ref}),
 \qquad \sigma=\sigma_{\rm ref}e^q.
-$$
+```
 
 The reference $\sigma_{\rm ref}=1\ \mathrm{S/m}$ makes the logarithm dimensionless; the MATLAB implementation operates on numerical conductivity values in S/m. The prescribed boundary conductivity must be positive.
 
@@ -103,10 +97,10 @@ Projected in-plane current densities can substitute for the true currents [1,3].
 
 The conductivity update minimizes the local squared residual between projected current density and the current density predicted from the potential gradient:
 
-$$
+```math
 \sigma^{k+1}=-\frac{\sum_{e=1}^{E}\mathbf J_e^{P,k}\cdot\nabla u_e^k}
 {\sum_{e=1}^{E}\|\nabla u_e^k\|^2}.
-$$
+```
 
 Both vector fields must describe corresponding injections in the same spatial and physical coordinate system. The denominator must be nonzero. Full iterations require recalculating the forward fields and projected currents [1,4].
 
@@ -114,17 +108,17 @@ Both vector fields must describe corresponding injections in the same spatial an
 
 The update uses measured and modeled magnetic fields rather than explicitly forming a projected current density image [1,5]. Define
 
-$$
+```math
 \nabla_{xy}^{\perp}f=(\partial_y f,-\partial_x f,0)^T.
-$$
+```
 
 For fields expressed in tesla, the update implemented in the toolbox is
 
-$$
+```math
 \sigma^{k+1}=\sigma^k-
 \frac{\sum_{e=1}^{E}\nabla_{xy}^{\perp}(B_{z,e}-B_{z,e}^k)\cdot\nabla u_e^k}
 {\mu_0\sum_{e=1}^{E}\|\nabla u_e^k\|^2}.
-$$
+```
 
 The factor $1/\mu_0$ converts the magnetic field gradient to current density units, as required by Ampère's law. A zero magnetic field residual should return the previous conductivity within the mask, provided the forward gradient is valid.
 
@@ -132,10 +126,10 @@ The factor $1/\mu_0$ converts the magnetic field gradient to current density uni
 
 For the initial reproducible example, we recommend projected current density Type 2 [1,6], followed by non-iterative harmonic Bz:
 
-$$
+```math
 \mathbf J_e^P=\mathbf J_{0,e}+\frac{1}{\mu_0}\nabla_{xy}^{\perp}
 (B_{z,e}-B_{z,e}^0).
-$$
+```
 
 This pathway uses measured $B_z$, reference current density $J_0$, and reference magnetic field $B_z^0$. The reference fields must correspond to the same homogeneous model and experimental current patterns. Alternatively, use precomputed in-plane projected current densities. A full forward solver is not included in the original toolbox.
 
